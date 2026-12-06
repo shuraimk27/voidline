@@ -1,0 +1,116 @@
+/* VOIDLINE — shell.css
+ * The app shell around the canvas: the cold-boot splash that hands straight
+ * over to the title screen, and the small print that never belongs on screen.
+ * Same palette as the game: #05060c ink, #7ee8ff cyan, #ff2d6e magenta.
+ */
+
+/* Boot splash -------------------------------------------------------------
+ * Painted from the first byte of the document, so a cold start never shows a
+ * white page. It carries the same mark and deck floor as the app icon, then
+ * fades out under the title screen's first frame.
+ */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05060c;
+  transition: opacity 460ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+  contain: strict;
+}
+
+#boot.b-gone { opacity: 0; pointer-events: none; }
+
+#boot .b-haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 42% at 50% 44%, rgba(45, 229, 255, 0.17), rgba(45, 229, 255, 0.04) 46%, transparent 72%);
+}
+
+/* The station's grid, the same flat texture the game draws behind its menus.
+   Faded at the edges so it reads as depth rather than wallpaper. */
+#boot .b-floor {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(126, 232, 255, 0.07) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(126, 232, 255, 0.07) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(78% 62% at 50% 46%, rgba(0, 0, 0, 0.9), transparent 78%);
+  mask-image: radial-gradient(78% 62% at 50% 46%, rgba(0, 0, 0, 0.9), transparent 78%);
+  opacity: 0.75;
+}
+
+#boot .b-horizon {
+  position: absolute;
+  left: 0; right: 0; top: 74%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 1%, rgba(126, 232, 255, 0.16) 18%, rgba(126, 232, 255, 0.42) 50%, rgba(126, 232, 255, 0.16) 82%, transparent 99%);
+  box-shadow: 0 0 34px rgba(126, 232, 255, 0.22);
+}
+
+#boot .b-lock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-6%);
+}
+
+#boot .b-mark {
+  width: min(38vmin, 210px);
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(126, 232, 255, 0.4));
+  animation: b-in 620ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+#boot .b-name {
+  margin-top: min(6vmin, 34px);
+  font: 800 min(4.6vmin, 26px)/1 "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em; /* balances the trailing letter-space */
+  color: #f2fbff;
+  text-shadow:
+    -1.5px -1.5px 0 rgba(45, 229, 255, 0.5),
+    1.5px 1.5px 0 rgba(255, 45, 110, 0.45),
+    0 0 26px rgba(126, 232, 255, 0.5);
+  animation: b-in 700ms 90ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+#boot .b-rule {
+  margin-top: min(4vmin, 22px);
+  width: min(46vmin, 260px);
+  height: 7px;
+  border-top: 1px solid rgba(126, 232, 255, 0.45);
+  background: linear-gradient(90deg, transparent 49.5%, rgba(126, 232, 255, 0.75) 50%, transparent 50.5%) center top / 100% 7px no-repeat;
+  animation: b-in 760ms 150ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes b-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+#boot .b-lock .b-mark, #boot .b-lock .b-name, #boot .b-lock .b-rule { animation-fill-mode: both; }
+
+@media (prefers-reduced-motion: reduce) {
+  #boot .b-mark, #boot .b-name, #boot .b-rule { animation: none; }
+  #boot { transition-duration: 120ms; }
+}
+
+@media (orientation: portrait) {
+  #boot .b-mark { width: 30vmin; }
+  #boot .b-name { letter-spacing: 0.3em; }
+}
+
+/* The canvas never shows a caret or a selection highlight, in the browser or
+   inside the Android WebView. */
+#game, #boot { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Standalone / installed: no scrollbars, no rubber band, no address bar. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body { overscroll-behavior: none; }
+}

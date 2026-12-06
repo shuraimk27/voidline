@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer: the ship silhouette with the cockpit cut out. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M71.862,42.400 L37.562,48.913 L32.938,60.672 L41.066,62.400 L39.338,70.527 L51.961,71.086 Z M49.525,56.000 a1.395,1.395 0 1,0 2.791,0 a1.395,1.395 0 1,0 -2.791,0 Z" />
+</vector>

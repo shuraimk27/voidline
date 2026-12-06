@@ -752,6 +752,19 @@ window.VL = window.VL || {};
     V.audio.setMusic('off');
   }
 
+  /* Shell hook: the packaged app's hardware back button walks the same
+     screens the pause menu's own buttons do. Gameplay is untouched — this
+     only reports whether the shell should consume the press. */
+  G.shellBack = function () {
+    if (G.state === 'run') { G.state = 'paused'; V.audio.setMusic('off'); return true; }
+    if (G.state === 'paused') { abandonRun(); return true; }
+    if (G.state === 'cards' || G.state === 'levelup') return true;   // a choice is owed
+    if (G.state === 'hangar' || G.state === 'settings' || G.state === 'results') {
+      G.state = 'title'; V.audio.setMusic('title'); return true;
+    }
+    return false;   // title screen: let the shell minimise
+  };
+
   /* ------------------------------------------------------------------ *
    * Render
    * ------------------------------------------------------------------ */

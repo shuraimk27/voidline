@@ -295,9 +295,16 @@ window.VL = window.VL || {};
    * ------------------------------------------------------------------ */
   function menuBackdrop(ctx, opt) {
     opt = opt || {};
+    var fill = opt.fill || 'rgba(4,7,14,0.55)';
     ctx.save();
-    ctx.fillStyle = opt.fill || 'rgba(4,7,14,0.55)';
-    ctx.fillRect(0, 0, VW, VH);
+    // Dim edge to edge. Menus are laid out in the 1280x720 design space, which
+    // leaves the sides of a 19.5:9 phone outside it; filling only the design
+    // rect left a visible seam down the screen on those phones.
+    ctx.setTransform(V.engine.dpr, 0, 0, V.engine.dpr, 0, 0);
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, 0, V.engine.w, V.engine.h);
+    ctx.restore();
+    ctx.save();
     // faint grid horizon
     ctx.strokeStyle = 'rgba(90,180,230,0.05)';
     ctx.lineWidth = 1;

@@ -2,12 +2,40 @@
 
 **A neon twin-stick roguelite shooter that runs in a single web page.**
 
-▶ **Play it: https://shuraimk27.github.io/voidline/**
+▶ **Play it in a browser: <https://shuraimk27.github.io/voidline/>**
+📱 **Install on Android: [VOIDLINE-1.0.0.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.0.apk)** (4.5 MB)
 
-No install, no build step, no engine, no assets — every line, shape and sound is generated in
-code. It works on a desktop and on a phone in landscape.
+No engine, no asset files — every line, shape and sound is generated in code. It runs on a
+desktop and on a phone in landscape, and it installs as an app on either.
 
 ![VOIDLINE title screen](Shots/title.png)
+
+---
+
+## Install it as an app
+
+**Android phone.** Download
+[VOIDLINE-1.0.0.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.0.apk)
+straight onto the phone and tap it. Android will ask once to allow installing from this source —
+allow it, then tap **Install** (Play Protect may warn that the developer is unknown; that is
+normal for a self-signed game). It opens full screen, in landscape, with its own icon and
+splash — no browser, no address bar, no status bar. The back button pauses, it never quits
+mid-run.
+
+*Requires Android 6.0 or newer.* Every release lives on the
+[releases page](https://github.com/shuraimk27/voidline/releases).
+
+**Any phone or desktop, from the browser.** Open
+<https://shuraimk27.github.io/voidline/> and choose **Install app** in Chrome's menu (or accept
+the install prompt). It gets a home-screen icon, opens full screen, and plays offline after the
+first load.
+
+| Splash | In game |
+|---|---|
+| ![Splash](Shots/app/splash.png) | ![Playing on a phone](Shots/app/play.png) |
+
+The app build — wrapper, icons, signing, offline cache and the exact commands to rebuild it —
+is documented in [Docs/16-App-Build.md](Docs/16-App-Build.md).
 
 ---
 
@@ -107,7 +135,10 @@ js/upgrades.js      cards, derived modifiers, stat points
 js/meta.js          localStorage save, hangar shop
 js/ui.js            title, hangar, cards, level-up, pause, results, HUD
 js/game.js          run lifecycle, collisions, main loop
-Docs/               design, controls, architecture, roadmap
+Docs/               design, controls, architecture, roadmap, app build
+manifest.webmanifest, sw.js, icons/   installable web app
+app/                Capacitor wrapper, icons and the APK build
+releases/           signed APK
 ```
 
 ## Run it locally
@@ -125,6 +156,7 @@ python3 -m http.server 8000
 - [Controls](Docs/02-controls.md)
 - [Architecture](Docs/03-architecture.md)
 - [Roadmap](Docs/04-roadmap.md)
+- [App build](Docs/16-App-Build.md) — the Android APK and the installable web app
 
 Built by Shuraim Khan · code and sound generated at runtime.
 

@@ -1,0 +1,22 @@
+{
+  "appId": "com.shuraimk27.voidline",
+  "appName": "VOIDLINE",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#05060C",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 400,
+      "launchAutoHide": true,
+      "backgroundColor": "#05060C",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  }
+}

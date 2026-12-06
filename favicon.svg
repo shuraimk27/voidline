@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+  <radialGradient id="haze" cx="50%" cy="70.0%" r="58%">
+    <stop offset="0%" stop-color="#2DE5FF" stop-opacity="0.20"/>
+    <stop offset="45%" stop-color="#2DE5FF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#2DE5FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hull" x1="0.2" y1="0" x2="0.6" y2="1">
+    <stop offset="0%" stop-color="#102B3B"/>
+    <stop offset="55%" stop-color="#07131C"/>
+    <stop offset="100%" stop-color="#04080E"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#7EE8FF" stop-opacity="0.0"/>
+    <stop offset="100%" stop-color="#7EE8FF" stop-opacity="0.10"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.0"/>
+  </filter>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="1.0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="60%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.6"/>
+  </radialGradient>
+</defs>
+<rect width="64" height="64" rx="14.1" fill="#05060C"/>
+<rect width="64" height="64" rx="14.1" fill="url(#haze)"/>
+<g filter="url(#glow)"><polygon points="46.94,19.42 18.25,24.86 14.38,34.70 21.18,36.15 19.73,42.95 30.29,43.41" fill="none" stroke="#7EE8FF" stroke-width="2.2" stroke-linejoin="round" opacity="0.85"/></g>
+<g style="mix-blend-mode:screen" opacity="0.6"><polygon points="43.14,23.22 14.45,28.66 10.58,38.50 17.38,39.95 15.93,46.75 26.49,47.21" fill="none" stroke="#FF2D6E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="50.74,15.62 22.05,21.06 18.18,30.90 24.98,32.35 23.53,39.15 34.09,39.61" fill="none" stroke="#2DE5FF" stroke-width="2.4" stroke-linejoin="round"/></g>
+<polygon points="46.94,19.42 18.25,24.86 14.38,34.70 21.18,36.15 19.73,42.95 30.29,43.41" fill="url(#hull)"/>
+<polygon points="46.94,19.42 18.25,24.86 14.38,34.70 21.18,36.15 19.73,42.95 30.29,43.41" fill="none" stroke="#7EE8FF" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="43.95,21.36 21.00,25.72 17.90,33.59 23.34,34.74 22.19,40.18 30.64,40.56" fill="none" stroke="#F2FBFF" stroke-width="1.0" stroke-linejoin="round" opacity="0.14"/>
+<circle cx="29.4" cy="30.8" r="0.4" fill="#F2FBFF"/>
+</svg>

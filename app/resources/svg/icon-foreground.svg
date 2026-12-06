@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <radialGradient id="haze" cx="50%" cy="60.0%" r="58%">
+    <stop offset="0%" stop-color="#2DE5FF" stop-opacity="0.20"/>
+    <stop offset="45%" stop-color="#2DE5FF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#2DE5FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hull" x1="0.2" y1="0" x2="0.6" y2="1">
+    <stop offset="0%" stop-color="#102B3B"/>
+    <stop offset="55%" stop-color="#07131C"/>
+    <stop offset="100%" stop-color="#04080E"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#7EE8FF" stop-opacity="0.0"/>
+    <stop offset="100%" stop-color="#7EE8FF" stop-opacity="0.10"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="13.3"/>
+  </filter>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="4.1"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="60%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.6"/>
+  </radialGradient>
+</defs>
+<g filter="url(#glow)"><polygon points="681.36,402.02 356.14,463.77 312.31,575.26 389.36,591.64 372.98,668.70 492.67,674.00" fill="none" stroke="#7EE8FF" stroke-width="4.2" stroke-linejoin="round" opacity="0.85"/></g>
+<g style="mix-blend-mode:screen" opacity="0.6"><polygon points="677.56,405.82 352.34,467.57 308.51,579.06 385.56,595.44 369.18,672.50 488.87,677.80" fill="none" stroke="#FF2D6E" stroke-width="3.3" stroke-linejoin="round"/><polygon points="685.16,398.22 359.94,459.97 316.11,571.46 393.16,587.84 376.78,664.90 496.47,670.20" fill="none" stroke="#2DE5FF" stroke-width="3.3" stroke-linejoin="round"/></g>
+<polygon points="681.36,402.02 356.14,463.77 312.31,575.26 389.36,591.64 372.98,668.70 492.67,674.00" fill="url(#hull)"/>
+<polygon points="681.36,402.02 356.14,463.77 312.31,575.26 389.36,591.64 372.98,668.70 492.67,674.00" fill="none" stroke="#7EE8FF" stroke-width="2.8" stroke-linejoin="round"/>
+<polygon points="647.48,424.02 387.31,473.42 352.24,562.61 413.89,575.71 400.79,637.36 496.53,641.60" fill="none" stroke="#F2FBFF" stroke-width="1.0" stroke-linejoin="round" opacity="0.14"/>
+<circle cx="482.8" cy="531.0" r="4.7" fill="#F2FBFF"/>
+</svg>

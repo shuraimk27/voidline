@@ -4,19 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05060c">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VOIDLINE">
+<meta name="application-name" content="VOIDLINE">
 <title>VOIDLINE — a roguelite shooter</title>
-<meta name="description" content="VOIDLINE is a neon twin-stick roguelite shooter that runs in a single web page. Clear station decks, take upgrade cards, break the Warden. No install, no build step.">
+<meta name="description" content="VOIDLINE is a neon twin-stick roguelite shooter. Clear station decks, take upgrade cards, break the Warden.">
 <meta property="og:title" content="VOIDLINE">
-<meta property="og:description" content="A neon twin-stick roguelite shooter in one page of code. Play in your browser.">
+<meta property="og:description" content="A neon twin-stick roguelite shooter. Clear the decks, take the cards, break the Warden.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060c'/%3E%3Cpath d='M16 46 48 18M16 18l32 28' stroke='%237ee8ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="icons/icon-512.png">
+<!-- Ink from the first byte: a cold start never flashes white. -->
+<style>html,body{margin:0;background:#05060c;color:#f2fbff}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/shell.css">
 </head>
 <body>
   <canvas id="game" aria-label="VOIDLINE game canvas" role="img"></canvas>
+
+  <!-- Cold-boot splash: the same mark as the app icon over the station deck,
+       handing straight over to the title screen. No loading text. -->
+  <div id="boot" aria-hidden="true">
+    <div class="b-haze"></div>
+    <div class="b-floor"><i></i></div>
+    <div class="b-horizon"></div>
+    <div class="b-lock">
+      <svg class="b-mark" viewBox="0 0 200 200" role="img" aria-label="VOIDLINE">
+        <defs>
+          <linearGradient id="bh" x1="0.2" y1="0" x2="0.6" y2="1">
+            <stop offset="0" stop-color="#102b3b"/>
+            <stop offset="0.55" stop-color="#07131c"/>
+            <stop offset="1" stop-color="#04080e"/>
+          </linearGradient>
+        </defs>
+        <g style="mix-blend-mode:screen" opacity="0.55">
+          <polygon transform="translate(-3.2,3.2)" points="151.1,66.8 53.0,85.5 39.8,119.1 63.0,124.0 58.1,147.3 94.2,148.9" fill="none" stroke="#ff2d6e" stroke-width="3" stroke-linejoin="round"/>
+          <polygon transform="translate(3.2,-3.2)" points="151.1,66.8 53.0,85.5 39.8,119.1 63.0,124.0 58.1,147.3 94.2,148.9" fill="none" stroke="#2de5ff" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+        <polygon points="151.1,66.8 53.0,85.5 39.8,119.1 63.0,124.0 58.1,147.3 94.2,148.9" fill="url(#bh)" stroke="#7ee8ff" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="91.2" cy="105.7" r="5.4" fill="none" stroke="#7ee8ff" stroke-width="1" opacity="0.45"/>
+        <circle cx="91.2" cy="105.7" r="1.9" fill="#f2fbff"/>
+      </svg>
+      <div class="b-name">VOIDLINE</div>
+      <div class="b-rule"></div>
+    </div>
+  </div>
+
   <noscript>
     <div class="fallback">VOIDLINE needs JavaScript. It is a single page game — nothing is downloaded.</div>
   </noscript>
@@ -32,5 +70,6 @@
   <script src="js/meta.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/shell.js"></script>
 </body>
 </html>
