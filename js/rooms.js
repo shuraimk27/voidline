@@ -39,7 +39,7 @@ window.VL = window.VL || {};
     if (kind === 'boss') {
       r.waves = [{ types: ['boss'], done: false }];
     } else {
-      var waveCount = 3;
+      var waveCount = depth >= 6 ? 4 : 3;
       for (var w = 0; w < waveCount; w++) {
         r.waves.push({ types: buildWave(depth, w), done: false });
       }
@@ -117,7 +117,7 @@ window.VL = window.VL || {};
   }
 
   function buildWave(depth, wave) {
-    var budget = 2.2 + depth * 0.95 + wave * 0.85;
+    var budget = 2.5 + depth * 0.85 + wave * 1.0;
     var types = [];
     var guard = 0;
     var pool = V.enemies.typesForDepth(depth);
@@ -174,7 +174,7 @@ window.VL = window.VL || {};
         else { x = b.x + 240 + rng() * (b.w - 480); y = b.y + b.h - 40; }
       }
       var e = V.enemies.spawn(run, t, x, y, {
-        elite: t !== 'boss' && room.waveIndex >= 1 && rng() < 0.10 && run.depth >= 3
+        elite: t !== 'boss' && room.waveIndex >= 1 && rng() < 0.08 && run.depth >= 3
       });
       e.spawnT += rng() * 0.6;
       room.portals.push({ x: x, y: y, t: 0, life: 0.9 + rng() * 0.4 });

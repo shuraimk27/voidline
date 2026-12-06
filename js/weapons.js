@@ -151,10 +151,10 @@ window.VL = window.VL || {};
           V.spawnBullet({
             x: p.x + Math.cos(ang) * 20, y: p.y + Math.sin(ang) * 20,
             vx: Math.cos(a) * 560 * run.mods.projSpeed, vy: Math.sin(a) * 560 * run.mods.projSpeed,
-            dmg: dmg(run, 14) * (crit ? run.mods.critMul : 1), crit: crit,
+            dmg: dmg(run, 12) * (crit ? run.mods.critMul : 1), crit: crit,
             r: 11 * run.mods.bulletSize, size: run.mods.bulletSize * 1.5, life: 1.15,
             color: '#ff7a4d', kind: 'plasma',
-            explode: 78 * run.mods.explosiveSize, wobble: 1, slow: 0.35
+            explode: 58 * run.mods.explosiveSize, wobble: 1, slow: 0.35
           });
         }
         V.audio.fx.plasma(pan(p.x));
@@ -181,7 +181,7 @@ window.VL = window.VL || {};
           var crit = Math.random() < run.mods.crit;
           V.spawnBullet({
             x: ox, y: oy, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460,
-            dmg: dmg(run, 9) * (crit ? run.mods.critMul : 1), crit: crit,
+            dmg: dmg(run, 12) * (crit ? run.mods.critMul : 1), crit: crit,
             r: 5, size: run.mods.bulletSize, life: 2.0,
             color: '#7dffb0', kind: 'missile', homing: 7.5 + run.mods.homing,
             explode: run.mods.explosive ? 34 : 0

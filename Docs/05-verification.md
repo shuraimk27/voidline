@@ -38,6 +38,24 @@ Everything below was run against the built page in headless Chrome (1280×720 de
   moved inside the play area.
 - Touch pads were unreachable and collided with the minimap; re-laid out around the thumbs.
 
+## Balance pass (after the first hand-back)
+
+Three scripted full runs were played deck by deck with a kiting bot (aim + fire + dash), logging
+time, kills and HP per deck. What the numbers showed and what changed:
+
+| Finding | Change |
+|---|---|
+| Plasma out-damaged every weapon by 2× on a single target (154 dps vs 71 for the rifle) | splash 78 → 58, direct 14 → 12 (114 dps) |
+| Hive drones were the weakest unlock at 33 dps for 620 cores | 9 → 12 damage per seeker (48 dps) |
+| Orbiters were hard to track and stalled rooms | orbit speed 260 → 200, radius 16 → 18, HP 40 → 36 |
+| Contact damage spiked at deck 6 with heavies and elites | heavy HP 110 → 95, shield 70% → 55%, elite 3.2× → 2.6×, elite chance 10% → 8% |
+| Max HP never grew, so late decks were four-hit deaths | +3 max HP per level and a 12% heal on each deck clear |
+| Decks 1–5 were flat, decks 6+ ramped late | 4th wave from deck 6; wave budget re-weighted |
+| **Bug:** card side effects re-ran on every stat spend/recompute, so Glass Cannon shrank max HP repeatedly and Plating refilled shields for free | side effects moved to `onPick`, applied once after recompute |
+
+Result of the final measured run: full ten-deck clear in ~10 minutes, 358 kills, damage taken
+starting at deck 5 and peaking in decks 6–8, which is the intended shape.
+
 ## Known limitations
 
 - Frame rate measured with software rasterisation in CI: ~50 fps at 1280×720 with ten bodies,

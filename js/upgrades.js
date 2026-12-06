@@ -107,10 +107,8 @@ window.VL = window.VL || {};
     {
       id: 'plating', name: 'PLATING', rarity: 0, icon: 'shield', color: '#8fb6ff',
       desc: '+22 shield capacity',
-      apply: function (m, run) {
-        m.shieldMaxAdd = (m.shieldMaxAdd || 0) + 22;
-        run.player.shield += 22;
-      }
+      apply: function (m) { m.shieldMaxAdd = (m.shieldMaxAdd || 0) + 22; },
+      onPick: function (run) { run.player.shield = Math.min(run.player.maxShield, run.player.shield + 22); }
     },
     {
       id: 'thrusters', name: 'THRUSTERS', rarity: 0, icon: 'speed', color: '#a8ffcf',
@@ -124,13 +122,13 @@ window.VL = window.VL || {};
     },
     {
       id: 'scavenger', name: 'SCAVENGER', rarity: 0, icon: 'xp', color: '#ffe08a',
-      desc: '+25% XP from kills',
-      apply: function (m) { m.xpMul *= 1.25; }
+      desc: '+30% XP from kills',
+      apply: function (m) { m.xpMul *= 1.30; }
     },
     {
       id: 'magnet', name: 'MAGNET COIL', rarity: 0, icon: 'magnet', color: '#8affe0',
-      desc: '+70 pickup radius',
-      apply: function (m) { m.magnet += 70; }
+      desc: '+120 pickup radius',
+      apply: function (m) { m.magnet += 120; }
     },
     {
       id: 'dampener', name: 'DAMPENER', rarity: 0, icon: 'dash', color: '#7ee8ff',
@@ -141,8 +139,9 @@ window.VL = window.VL || {};
       id: 'plasma_skin', name: 'PLASMA SKIN', rarity: 0, icon: 'hp', color: '#ff8aa8',
       desc: '+25 max HP, heal 25',
       max: 3,
-      apply: function (m, run) {
-        run.player.maxHp += 25; run.player.hp = Math.min(run.player.maxHp, run.player.hp + 25);
+      onPick: function (run) {
+        run.player.maxHp += 25;
+        run.player.hp = Math.min(run.player.maxHp, run.player.hp + 25);
       }
     },
     /* --- rare ------------------------------------------------------ */
@@ -221,11 +220,10 @@ window.VL = window.VL || {};
       id: 'glass', name: 'GLASS CANNON', rarity: 2, icon: 'dmg', color: '#ff5577',
       desc: '+55% damage, -25% max HP',
       max: 2,
-      apply: function (m, run) {
-        m.damage *= 1.55;
-        run.player.maxHp = Math.max(30, Math.round(run.player.maxHp * 0.75));
+      apply: function (m) { m.damage *= 1.55; m.dmgTaken *= 1.1; },
+      onPick: function (run) {
+        run.player.maxHp = Math.max(40, Math.round(run.player.maxHp * 0.75));
         run.player.hp = Math.min(run.player.hp, run.player.maxHp);
-        m.dmgTaken *= 1.1;
       }
     },
     {
@@ -236,11 +234,8 @@ window.VL = window.VL || {};
     {
       id: 'aegis', name: 'AEGIS', rarity: 2, icon: 'shield', color: '#8fb6ff',
       desc: '+45 shield, double shield regen',
-      apply: function (m, run) {
-        m.shieldMaxAdd = (m.shieldMaxAdd || 0) + 45;
-        run.player.shield += 45;
-        m.shieldRegen *= 2;
-      }
+      apply: function (m) { m.shieldMaxAdd = (m.shieldMaxAdd || 0) + 45; m.shieldRegen *= 2; },
+      onPick: function (run) { run.player.shield = Math.min(run.player.maxShield, run.player.shield + 45); }
     },
     {
       id: 'predator', name: 'PREDATOR', rarity: 2, icon: 'crit', color: '#ffd166',
@@ -313,7 +308,8 @@ window.VL = window.VL || {};
       return;
     }
     run.upgrades.push(card.id);
-    U.recompute(run);
+    U.recompute(run);          // pure modifiers only, never side effects
+    if (card.onPick) card.onPick(run);
   };
 
   /* Three weapon swaps, offered by the arsenal crate after a boss. */

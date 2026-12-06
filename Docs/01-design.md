@@ -22,20 +22,21 @@ readable combat, and permanent unlocks that make the next run start a little fur
 ## Run structure
 
 - A run is **10 decks**.
-- Each deck is **2 rooms**. A room is a sealed arena, three waves, then an airlock.
+- Each deck is **2 rooms**. A room is a sealed arena, three waves (four from deck 6), then an airlock.
 - **Deck 5 and deck 10** replace the second room with a **Warden** containment bay.
 - After each deck: **1 of 3 upgrade cards** (rerollable). After each boss: a **weapon crate**
   offering three unlocked weapons you are not holding.
 - Level-ups bank **stat points**; they are spent at the airlock, never mid-fight.
 
-Target length: 10–20 minutes. Measured pace in playtesting: ~5 minutes per five decks with a
-competent run, longer when the boss fights go badly.
+Target length: 10–20 minutes. Measured with a scripted competent player: ~10 minutes for a
+full ten-deck win, ~35 s per early room and ~80 s per late room.
 
 ## Combat model
 
-**Player.** 100 HP, 20 shield that regenerates after 2.4 seconds without damage, 310 px/s base
-movement with acceleration and drag. Dash: 0.15 s burst with 0.30 s of invulnerability, 1.35 s
-cooldown. Surge: a radial shockwave (55 damage, heavy knockback, 220 px) on a 7 s cooldown.
+**Player.** 100 HP (+3 max HP per level), 20 shield that regenerates after 2.4 seconds without
+damage, 310 px/s base movement with acceleration and drag. Dash: 0.15 s burst with 0.30 s of
+invulnerability, 1.25 s cooldown. Surge: a radial shockwave (55 damage, heavy knockback, 220 px)
+on a 7 s cooldown. Clearing a deck patches 12% of max HP so one bad room does not end a run.
 
 **Weapons.**
 
@@ -43,20 +44,20 @@ cooldown. Surge: a radial shockwave (55 damage, heavy knockback, 220 px) on a 7 
 |---|---|---|
 | Pulse rifle | Steady, forgiving, never wrong | 8 dmg / 0.115 s |
 | Scatter cannon | Close, brutal, shoves you back | 6 × 7 dmg / 0.62 s |
-| Rail lance | Hitscan, pierces a queue, big shake | 32 dmg / 0.9 s |
-| Plasma lob | Slow arcing orb, area damage | 14 + 78 splash / 0.58 s |
-| Hive drones | Two escorts, homing seekers | 7.5 dmg / 0.26 s |
+| Rail lance | Hitscan, pierces a queue, big shake | 44 dmg / 0.9 s |
+| Plasma lob | Slow arcing orb, area damage | 12 + 58 splash / 0.58 s |
+| Hive drones | Two escorts, homing seekers | 12 dmg / 0.26 s |
 | Arc coil | Instant chain through four bodies | 13 dmg, ×0.78 falloff / 0.3 s |
 
 **Enemies.**
 
 | Enemy | Threat |
 |---|---|
-| Grunt | Chases, winds up, then charges in a straight line |
-| Spitter | Keeps its distance, winds up, spits a three-shot fan |
-| Splitter | Slow blob; on death divides into two smaller shards |
-| Heavy | Frontal shield cuts damage by 70% — flank it or use explosions |
-| Orbiter | Circles at range and fires radial bursts of eight |
+| Grunt | 8 contact · chases, winds up, then charges in a straight line |
+| Spitter | 8 contact · keeps its distance, winds up, spits a three-shot fan |
+| Splitter | 8 contact · slow blob; on death divides into two smaller shards |
+| Heavy | 12 contact · frontal shield cuts damage by 55% — flank it or use explosions |
+| Orbiter | 9 contact · circles at range and fires radial bursts of eight |
 | Warden | Two phases: ring bursts, beam sweep, charge; phase II adds summons and a spiral |
 
 Damage numbers, hit flash and a 30 ms hitstop on crits make every hit legible.
@@ -65,7 +66,8 @@ Damage numbers, hit flash and a 30 ms hitstop on crits make every hit legible.
 
 **Per run:** XP orbs on kill → levels → stat points across damage (+6%), fire rate (−5% interval),
 speed (+4.5%), shield (+9) and luck (rarity bias). Cards stack multiplicatively and are recomputed
-from scratch whenever the build changes, so stacking stays honest.
+from scratch whenever the build changes, so stacking stays honest — one-time card effects (extra
+HP, shield top-up) fire only when the card is taken, never on a recompute.
 
 **Permanent (hangar, `localStorage`):** cores earned per run — score, pickups, bosses, depth —
 buy the three locked weapons and six perks (extra shield, XP, magnet, reroll, damage, dash).

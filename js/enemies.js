@@ -15,10 +15,10 @@ window.VL = window.VL || {};
    * ------------------------------------------------------------------ */
   var BASE = {
     grunt: { hp: 26, r: 16, speed: 118, dmg: 8, xp: 3, score: 12, color: '#ff5c8a', cost: 1 },
-    spitter: { hp: 30, r: 15, speed: 92, dmg: 7, xp: 4, score: 16, color: '#ffa94d', cost: 1.4 },
-    splitter: { hp: 46, r: 21, speed: 74, dmg: 10, xp: 5, score: 20, color: '#b6ff5c', cost: 1.6 },
-    heavy: { hp: 110, r: 24, speed: 62, dmg: 14, xp: 10, score: 42, color: '#7f9dff', cost: 2.6 },
-    orbiter: { hp: 40, r: 16, speed: 128, dmg: 8, xp: 6, score: 24, color: '#ff6bd6', cost: 2 },
+    spitter: { hp: 30, r: 15, speed: 92, dmg: 8, xp: 4, score: 16, color: '#ffa94d', cost: 1.4 },
+    splitter: { hp: 46, r: 21, speed: 74, dmg: 8, xp: 5, score: 20, color: '#b6ff5c', cost: 1.6 },
+    heavy: { hp: 95, r: 24, speed: 62, dmg: 12, xp: 10, score: 42, color: '#7f9dff', cost: 2.6 },
+    orbiter: { hp: 36, r: 18, speed: 120, dmg: 9, xp: 6, score: 24, color: '#ff6bd6', cost: 2 },
     shard: { hp: 14, r: 10, speed: 152, dmg: 8, xp: 2, score: 6, color: '#d8ff9a', cost: 0 }
   };
 
@@ -37,7 +37,7 @@ window.VL = window.VL || {};
   En.spawn = function (run, type, x, y, opt) {
     opt = opt || {};
     var base = BASE[type] || BASE.grunt;
-    var hpScale = 1 + (run.depth - 1) * 0.17;
+    var hpScale = 1 + (run.depth - 1) * 0.15;
     var dmgScale = 1 + (run.depth - 1) * 0.10;
     var e = {
       type: type,
@@ -66,7 +66,7 @@ window.VL = window.VL || {};
       gen: opt.gen || 0
     };
     if (e.elite) {
-      e.hp *= 3.2; e.r *= 1.28; e.speed *= 0.92; e.xp *= 4; e.score *= 5; e.dmg *= 1.15;
+      e.hp *= 2.6; e.r *= 1.22; e.speed *= 0.92; e.xp *= 4; e.score *= 5; e.dmg *= 1.12;
     }
     e.glow = V.hexRgba(base.color, 0.42);
     e.maxHp = e.hp;
@@ -98,7 +98,7 @@ window.VL = window.VL || {};
       var to = angle === undefined ? facing : angle + Math.PI;
       var diff = Math.abs(V.angleDiff(facing, to));
       if (diff < 1.15) {
-        amount *= 0.3;
+        amount *= 0.45;
         V.fx.ring(e.x + Math.cos(facing) * e.r, e.y + Math.sin(facing) * e.r, 'rgba(140,190,255,0.9)', 8, { grow: 40, life: 0.16 });
       }
     }
@@ -211,7 +211,7 @@ window.VL = window.VL || {};
         e.stateT -= dt;
         if (e.stateT <= 0) {
           var base = Math.atan2(p.y - e.y, p.x - e.x);
-          for (var i = -1; i <= 1; i++) fireAt(run, e, base + i * 0.16, 280, e.dmg, 'eshot', 7);
+          for (var i = -1; i <= 1; i++) fireAt(run, e, base + i * 0.16, 320, e.dmg, 'eshot', 7);
           e.state = 'idle';
           e.attackCd = 2.4;
           V.engine.addShake(1);
@@ -233,7 +233,7 @@ window.VL = window.VL || {};
       e.attackCd -= dt;
       if (e.attackCd <= 0) {
         var base = Math.atan2(p.y - e.y, p.x - e.x);
-        for (var i = -2; i <= 2; i++) fireAt(run, e, base + i * 0.14, 240, e.dmg * 0.7, 'eshot', 8);
+        for (var i = -2; i <= 2; i++) fireAt(run, e, base + i * 0.14, 275, e.dmg * 0.7, 'eshot', 8);
         e.attackCd = 2.8;
         V.fx.ring(e.x, e.y, 'rgba(127,157,255,0.6)', e.r, { grow: 46, life: 0.3 });
         V.engine.addShake(1.4);
@@ -248,15 +248,15 @@ window.VL = window.VL || {};
       var want = 300;
       var rad = (d - want) * 2.6;
       var tang = 1;
-      e.vx += (Math.cos(a) * -rad + Math.cos(a + Math.PI / 2) * 260 * tang) * dt;
-      e.vy += (Math.sin(a) * -rad + Math.sin(a + Math.PI / 2) * 260 * tang) * dt;
+      e.vx += (Math.cos(a) * -rad + Math.cos(a + Math.PI / 2) * 200 * tang) * dt;
+      e.vy += (Math.sin(a) * -rad + Math.sin(a + Math.PI / 2) * 200 * tang) * dt;
       var sp = V.len(e.vx, e.vy);
       if (sp > e.speed * 1.6) { e.vx = e.vx / sp * e.speed * 1.6; e.vy = e.vy / sp * e.speed * 1.6; }
       e.attackCd -= dt;
       if (e.attackCd <= 0) {
         e.attackCd = 2.1;
         var base = Math.random() * TAU;
-        for (var i = 0; i < 8; i++) fireAt(run, e, base + i * TAU / 8, 230, e.dmg * 0.8, 'eshot', 6);
+        for (var i = 0; i < 8; i++) fireAt(run, e, base + i * TAU / 8, 265, e.dmg * 0.8, 'eshot', 6);
         V.fx.ring(e.x, e.y, 'rgba(255,107,214,0.55)', e.r, { grow: 50, life: 0.3 });
       }
     },

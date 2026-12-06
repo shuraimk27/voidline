@@ -123,12 +123,8 @@ window.VL = window.VL || {};
     };
     bindRun(run);
     V.upgrades.recompute(run);
-    // starting loadout perk
-    if (V.meta.hasPerk('hull')) {
-      p.maxShield = 25 + (run.mods.shieldMaxAdd || 0);
-      p.shield = p.maxShield;
-    }
     p.hp = p.maxHp;
+    p.shield = p.maxShield;
     G.run = run;
     G.timeScale = 1;
     V.ui.reset();
@@ -168,7 +164,10 @@ window.VL = window.VL || {};
       startRoom(run, 1);
       return;
     }
-    // deck finished
+    // deck finished: patch up a little so one bad room does not end the run
+    var heal = Math.round(run.player.maxHp * 0.12);
+    run.player.heal(heal);
+
     if (room.boss) {
       if (run.depth >= V.DECKS) return;   // win handled by boss death
       run.depth++;
