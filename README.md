@@ -3,7 +3,7 @@
 **A neon twin-stick roguelite shooter that runs in a single web page.**
 
 ▶ **Play it in a browser: <https://shuraimk27.github.io/voidline/>**
-📱 **Install on Android: [VOIDLINE-1.0.0.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.0.apk)** (4.5 MB)
+📱 **Install on Android: [VOIDLINE-1.0.1.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.1.apk)** (4.5 MB)
 
 No engine, no asset files — every line, shape and sound is generated in code. It runs on a
 desktop and on a phone in landscape, and it installs as an app on either.
@@ -15,7 +15,7 @@ desktop and on a phone in landscape, and it installs as an app on either.
 ## Install it as an app
 
 **Android phone.** Download
-[VOIDLINE-1.0.0.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.0.apk)
+[VOIDLINE-1.0.1.apk](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.1.apk)
 straight onto the phone and tap it. Android will ask once to allow installing from this source —
 allow it, then tap **Install** (Play Protect may warn that the developer is unknown; that is
 normal for a self-signed game). It opens full screen, in landscape, with its own icon and

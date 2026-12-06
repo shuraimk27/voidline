@@ -758,10 +758,7 @@ window.VL = window.VL || {};
    * Results
    * ------------------------------------------------------------------ */
   U.drawResults = function (ctx, run, won, earned, best) {
-    ctx.save();
-    ctx.fillStyle = 'rgba(3,5,11,0.82)';
-    ctx.fillRect(0, 0, VW, VH);
-    ctx.restore();
+    menuBackdrop(ctx, { fill: 'rgba(3,5,11,0.82)' });
 
     var title = won ? 'STATION CLEARED' : 'SIGNAL LOST';
     var col = won ? C.green : C.red;

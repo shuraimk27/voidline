@@ -788,9 +788,13 @@ window.VL = window.VL || {};
 
     E.resetTransform(ctx);
     if (G.state === 'results' && G.run) {
+      // Results is a menu like the others: same 1280x720 design space, so it
+      // scales to the phone and its buttons line up with their hit regions.
+      E.setDesign(ctx, 1280, 720);
+      V.ui.begin(0);
       V.ui.drawResults(ctx, G.run, G.run.won, G.lastEarned, V.meta.stats());
+      E.resetTransform(ctx);
     }
-    E.resetTransform(ctx);
     E.drawFlash(ctx);
     if (G.portrait) drawPortrait(ctx);
   }

@@ -6,7 +6,7 @@ and `js/` — the game itself is unchanged.
 
 | What | Where |
 |---|---|
-| Android APK (4.5 MB, signed) | [`releases/VOIDLINE-1.0.0.apk`](../releases/VOIDLINE-1.0.0.apk) · [latest release download](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.0.apk) |
+| Android APK (4.5 MB, signed) | [`releases/VOIDLINE-1.0.1.apk`](../releases/VOIDLINE-1.0.1.apk) · [latest release download](https://github.com/shuraimk27/voidline/releases/latest/download/VOIDLINE-1.0.1.apk) |
 | Installable web app | <https://shuraimk27.github.io/voidline/> (Chrome → **Install app**) |
 | App sources | [`app/`](../app) |
 | Icon + splash art generator | [`app/resources/make_art.py`](../app/resources/make_art.py) |
@@ -15,7 +15,7 @@ and `js/` — the game itself is unchanged.
 
 ## 1. The Android app
 
-- Package `com.shuraimk27.voidline`, name **VOIDLINE**, version `1.0.0` (1).
+- Package `com.shuraimk27.voidline`, name **VOIDLINE**, version `1.0.1` (2).
 - Android 6.0+ (`minSdk 23`), built against API 35.
 - Landscape locked (`sensorLandscape` — both landscape ways up), immersive
   fullscreen (status and navigation bars hidden, swipe to peek), screen kept
@@ -59,7 +59,7 @@ screen with no address bar, in landscape, on the game's ink.
 - `manifest.webmanifest` — `display: standalone`, `orientation: landscape`,
   `theme_color` / `background_color` `#05060c`, 192/512 icons plus a maskable
   512, and three install screenshots.
-- `sw.js` — one versioned cache (`voidline-1.0.0`) holding every file the game
+- `sw.js` — one versioned cache (`voidline-1.0.1`) holding every file the game
   loads (26 entries), cache-first with a network fallback, and a navigation
   fallback to `index.html`. After the first load it boots and plays with the
   network off.
@@ -139,7 +139,7 @@ the game that can drift, and `git diff` shows a game change and an app change
 separately.
 
 The output lands in `app/android/app/build/outputs/apk/release/app-release.apk`
-and the build script copies it to `releases/VOIDLINE-1.0.0.apk`.
+and the build script copies it to `releases/VOIDLINE-1.0.1.apk`.
 
 ### Rebuilding on another machine
 
@@ -178,7 +178,7 @@ distributed by hand; **do not** reuse this key for anything that matters.
 Verify a build:
 
 ```bash
-apksigner verify --print-certs releases/VOIDLINE-1.0.0.apk
+apksigner verify --print-certs releases/VOIDLINE-1.0.1.apk
 ```
 
 If you ever want a key you keep private, generate a new one, replace
@@ -188,19 +188,26 @@ package name with a different key simply cannot update an older install).
 
 ---
 
-## 6. The two edits outside `app/`
+## 6. The three edits outside `app/`
 
-Everything else in the repository is the game as it was. Two deliberate
-changes:
+Everything else in the repository is the game as it was. Three deliberate
+changes, all of them fixes the app made obvious:
 
 1. **`js/ui.js` — `menuBackdrop` paints edge to edge.** Menus are laid out in a
    1280×720 design space; on a 19.5:9 phone (or any phone in landscape) that
    leaves the sides of the screen outside the design space, and the backdrop
-   used to stop there, leaving a visible vertical seam down the title, hangar
-   and pause screens. The dim now fills the whole canvas. Nothing moves — the
-   same pixels are drawn, just to the screen edge on tall phones. It is
-   visible in a browser on a wide phone too.
-2. **`js/game.js` — `G.shellBack()`.** A six-line public hook that walks the
+   used to stop there, leaving a visible vertical seam down the title, hangar,
+   pause and results screens. The dim now fills the whole canvas. Nothing
+   moves — the same pixels are drawn, just to the screen edge on tall phones.
+2. **The results screen runs in the design space** — `js/game.js` draws
+   `drawResults` after `E.setDesign(ctx, 1280, 720)` (and `V.ui.begin`, like
+   every other menu), and `js/ui.js` `drawResults` uses `menuBackdrop`. Before
+   this it was the only screen drawn in raw pixel coordinates, so on anything
+   other than a 1280×720 window its buttons were drawn in one coordinate space
+   and hit-tested in another: nothing on **SIGNAL LOST** / **STATION CLEARED**
+   was clickable, and on a phone the buttons landed off the bottom of the
+   screen. This is the bug reported after 1.0.0.
+3. **`js/game.js` — `G.shellBack()`.** A six-line public hook that walks the
    game's existing screens for the hardware back button: run → pause,
    pause → abandon to results, results/hangar/settings → title, and `false` on
    the title so the shell can minimise. It calls the same functions the pause
@@ -236,6 +243,18 @@ Checked here, on the shipped files:
 - **Back button** — `VL.game.shellBack()` returns the state chain above.
 - **Guards** — viewport locked (`user-scalable=no`, `viewport-fit=cover`),
   `touch-action: none`, `user-select: none` on the canvas.
+- **Results screen** — reached by dying, at 2000×1175, 1280×720, 844×390 and
+  780×360: the panel is centred and scaled like every other menu, the dim
+  reaches the screen edge, and a click/tap on **RUN AGAIN** starts a new run.
+  (`Shots/app/results.png`.)
+
+### 1.0.1
+
+A follow-up report caught one thing 1.0.0 shipped with: the results screen's
+buttons were dead outside a 1280×720 window (see edit 2 above). Fixed, and the
+service-worker cache name bumped to `voidline-1.0.1` so installed copies pick
+the new files up. The APK is `versionCode 2` / `1.0.1` and installs over
+1.0.0 — same signing key.
 
 **Not verified here:** the APK was never launched on a device or emulator —
 this sandbox has no KVM, so an Android emulator cannot run. The APK is built,

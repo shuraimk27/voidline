@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = 'voidline-1.0.0';
+const VERSION = 'voidline-1.0.1';
 const SHELL = [
   './',
   'index.html',
