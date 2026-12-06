@@ -108,7 +108,7 @@ window.VL = window.VL || {};
             var perp = Math.abs(-dy * (e.x - p.x) + dx * (e.y - p.y));
             if (perp < e.r + 8 && t < len) {
               var crit = Math.random() < run.mods.crit;
-              var dealt = dmg(run, 32) * (crit ? run.mods.critMul : 1);
+              var dealt = dmg(run, 44) * (crit ? run.mods.critMul : 1);
               run.damageEnemy(e, dealt, crit, a);
               hits++;
               V.fx.spark(e.x, e.y, 'rgba(179,136,255,0.95)', 8, 320, { angle: a + Math.PI, spread: 0.8 });
@@ -181,7 +181,7 @@ window.VL = window.VL || {};
           var crit = Math.random() < run.mods.crit;
           V.spawnBullet({
             x: ox, y: oy, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460,
-            dmg: dmg(run, 7.5) * (crit ? run.mods.critMul : 1), crit: crit,
+            dmg: dmg(run, 9) * (crit ? run.mods.critMul : 1), crit: crit,
             r: 5, size: run.mods.bulletSize, life: 2.0,
             color: '#7dffb0', kind: 'missile', homing: 7.5 + run.mods.homing,
             explode: run.mods.explosive ? 34 : 0

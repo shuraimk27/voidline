@@ -937,7 +937,7 @@ window.VL = window.VL || {};
       var hint = touch
         ? 'LEFT STICK MOVE  ·  RIGHT STICK AIM + FIRE  ·  DASH / SURGE PADS'
         : 'WASD MOVE  ·  MOUSE AIM  ·  HOLD CLICK TO FIRE  ·  SPACE DASH  ·  SHIFT SURGE';
-      V.engine.txt(ctx, hint, ax + aw / 2, touch ? ay + ah - 8 * s : ay + ah - 16 * s, {
+      V.engine.txt(ctx, hint, ax + aw / 2, touch ? ay + ah - 8 * s : ay + ah - 74 * s, {
         size: 10 * s, align: 'center', color: 'rgba(170,220,245,0.7)', mono: true, spacing: 1.2
       });
       ctx.restore();

@@ -71,10 +71,10 @@ window.VL = window.VL || {};
     e.glow = V.hexRgba(base.color, 0.42);
     e.maxHp = e.hp;
     if (type === 'boss') {
-      e.hp = e.maxHp = opt.hp || (1700 + run.depth * 150);
+      e.hp = e.maxHp = opt.hp || (1300 + run.depth * 100);
       e.r = 56;
       e.speed = 92;
-      e.dmg = 22;
+      e.dmg = 18;
       e.xp = 60; e.score = 900;
       e.color = '#ff3d6e';
       e.glow = 'rgba(255,61,110,0.45)';

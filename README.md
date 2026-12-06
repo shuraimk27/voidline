@@ -127,3 +127,15 @@ python3 -m http.server 8000
 - [Roadmap](Docs/04-roadmap.md)
 
 Built by Shuraim Khan · code and sound generated at runtime.
+
+## Deploy
+
+The play link is GitHub Pages for this repository. Pages serves the `gh-pages` branch; that
+branch is kept byte-identical to `main` (the account's token cannot switch the Pages source
+through the API — a one-click change in **Settings → Pages → Source: main** would, but the
+deployed files are the same either way).
+
+```bash
+git push origin main
+git push -f origin main:gh-pages   # mirror the deploy branch
+```

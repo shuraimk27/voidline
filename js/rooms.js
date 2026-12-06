@@ -148,6 +148,8 @@ window.VL = window.VL || {};
       V.audio.setMusic('boss');
       run.toast('WARDEN BAY', '#ff5577');
       V.audio.fx.bossRoar();
+      // a repair kit on the way in: the bay is a long fight
+      V.spawnPickup(room.bounds.x + 150, room.bounds.y + room.bounds.h * 0.5 + 70, 'hp', 35);
     } else {
       V.audio.setMusic('run');
       run.toast(room.title, '#8fe9ff');

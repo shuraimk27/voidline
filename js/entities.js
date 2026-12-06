@@ -22,6 +22,8 @@ window.VL = window.VL || {};
     b.dead = false; b.hits = 0; b.homing = 0; b.explode = 0; b.crit = false;
     b.trail = 0; b.pierce = 0; b.ignore = null; b.bounces = 0; b.slow = 0;
     b.size = 1; b.kind = 'bolt'; b.hostile = false;
+    // a recycled bullet must forget the body it hit in its previous life
+    b.lastE = null; b.wobble = 0; b.angle = 0; b.spin = 0; b.dmg = 0;
   }
   function particleFactory() {
     return {
